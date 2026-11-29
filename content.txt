@@ -89,6 +89,10 @@ Exhalation | Ted Chiang | short story | a robot opens up its own brain to see ho
 But what is a neural network? | 3Blue1Brown | youtube | how ai actually learns, drawn out so even a finance guy gets it. 19 minutes. | | https://www.youtube.com/watch?v=aircAruvnKk
 
 # brainbang
+## 2026-11-28
+The Library of Babel | jorge luis borges · short story · 15 min | a library that holds every possible book. the dry, clinical tone makes it scarier, not less. | https://libraryofbabel.info/libraryofbabel.html
+Edgar Wright: How to Do Visual Comedy | every frame a painting · video · 8 min | how a joke is built from timing and framing instead of words. carries straight into writing. | https://www.youtube.com/watch?v=3FOzD4Sfgag
+Politics and the English Language | george orwell · essay · 15 min | the best case against vague, padded writing. his six rules near the end. | https://www.orwellfoundation.org/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/
 ## 2026-11-23
 The Egg | andy weir · short story · 5 min | a guy dies and finds out what everyone he ever met really was. | https://www.galactanet.com/oneoff/theegg_mod.html
 Exhalation | ted chiang · short story · 30 min | a robot opens its own brain and realises its world is running down. | https://www.lightspeedmagazine.com/fiction/exhalation/
