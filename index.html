@@ -136,6 +136,10 @@ dialog.dlg{max-width:min(94vw,760px)}
 .older h3{font-size:14px;color:var(--mute);font-weight:400;margin:22px 0 8px}
 .older .ob{margin:0 0 10px}.older .ob a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}.older .ob span{color:var(--mute);font-size:13px;margin-left:8px}
 @media (max-width:600px){.bangs li{grid-template-columns:38px minmax(0,1fr) auto}.bangs li::before{font-size:20px}.bangs a.bt{font-size:19px}}
+.wk{padding:14px 0;border-top:1px solid var(--line)}.wk:last-child{border-bottom:1px solid var(--line)}
+.wk .wn{font-size:20px}.wk .wn a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.wk .wl{color:var(--mute);margin:4px 0 0}
+.wk details{margin-top:8px}.wk summary{cursor:pointer;color:var(--mute);font-size:15px}.wk details p{margin:12px 0 0}
+#workBox{margin-bottom:40px}
 .foot{max-width:640px;margin:0 auto;padding:30px 16px 40px;font-size:12px;color:var(--mute);display:flex;gap:18px;flex-wrap:wrap}
 .foot .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5BD16A;margin-right:6px;vertical-align:1px;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -173,6 +177,7 @@ dialog p{font-size:14px;margin:12px 0 0}
 
 <div class="view" id="v-about"><div class="page">
   <div class="now"><span class="mute">right now ·</span> <span id="nowText"></span></div>
+  <div id="workBox" hidden><h2 style="margin-top:0">working on</h2><div id="work"></div></div>
   <div id="aboutOut"></div>
   <div id="songsBox" hidden><h2>on repeat</h2><div id="songs"></div></div>
   <h2>fafo</h2>
@@ -231,8 +236,8 @@ dialog p{font-size:14px;margin:12px 0 0}
   function parse(txt){
     var S={},cur=null;
     txt.replace(/\r/g,"").split("\n").forEach(function(l){
-      var m=l.match(/^#\s+(right now|now|home|about|songs|fafo|requests|friends|elsewhere|writing|notes|musings|likes|shelf|brainbang)\b[:\s—–-]*(.*)$/i);
-      if(m){cur=m[1].toLowerCase();if(cur==="right now")cur="now";if(cur==="musings")cur="notes";S[cur]=S[cur]||[];
+      var m=l.match(/^#\s+(right now|now|home|about|songs|fafo|requests|friends|elsewhere|writing|notes|musings|likes|shelf|brainbang|working on|working)\b[:\s—–-]*(.*)$/i);
+      if(m){cur=m[1].toLowerCase();if(cur==="right now")cur="now";if(cur==="musings")cur="notes";if(cur==="working on")cur="working";S[cur]=S[cur]||[];
         if(cur==="songs"){S._songsTitle=l.replace(/^#\s+/,"").trim();return}
         if(m[2].trim())S[cur].push(m[2]);return}
       if(cur)S[cur].push(l);
@@ -300,6 +305,7 @@ dialog p{font-size:14px;margin:12px 0 0}
     writing(S.writing||[]);
     notes(S.notes||[]);
     brainbang(S.brainbang||[]);
+    working(S.working||[]);
   }
 
   function gallery(id,rows,emptyId){
@@ -345,6 +351,18 @@ dialog p{font-size:14px;margin:12px 0 0}
     var m=x.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);
     if(m){var y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1],+(m[4]||12),+(m[5]||0))}
     var d=new Date(x.replace(" ","T"));return isNaN(d)?null:d}
+  function working(raw){
+    var items=[],cur=null;
+    raw.forEach(function(l){var m=l.match(/^##\s*(.+)$/);if(m){var h=m[1].split("|").map(function(x){return x.trim()});cur={n:h[0],url:h[1]||"",body:[]};items.push(cur);return}if(cur)cur.body.push(l)});
+    var box=$("work");box.textContent="";$("workBox").hidden=!items.length;
+    items.forEach(function(it){var w=document.createElement("div");w.className="wk";var n=document.createElement("div");n.className="wn";
+      if(it.url){var a=document.createElement("a");a.href=it.url;a.target="_blank";a.rel="noopener";a.textContent=it.n;n.appendChild(a)}else n.textContent=it.n;w.appendChild(n);
+      var paras=it.body.join("\n").trim().split(/\n\s*\n/).filter(function(x){return x.trim()});
+      if(paras[0]){var l=document.createElement("p");l.className="wl";l.textContent=paras[0].trim();w.appendChild(l)}
+      if(paras.length>1){var d=document.createElement("details"),s=document.createElement("summary");s.textContent="read more";d.appendChild(s);
+        paras.slice(1).forEach(function(t){var p=document.createElement("p");p.textContent=t.trim();d.appendChild(p)});w.appendChild(d)}
+      box.appendChild(w)});
+  }
   function brainbang(raw){
     var days=[],cur=null;
     raw.forEach(function(l){var m=l.match(/^##\s*(.+)$/);if(m){cur={d:pd(m[1].split("|")[0]),raw:m[1].trim(),items:[]};days.push(cur);return}
