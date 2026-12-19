@@ -46,6 +46,59 @@ images/scooter.jpg |  | doing this since forever lol
 images/alicante.jpg | alicante, spain | made me feel so liberated. weirdly like home, yet alien in some way. pretty cool place ngl | 2026-08-16
 
 # writing
+## 2026-12-19 21:00 | the signal
+i've been working on something that means a lot to me, and i finally feel ready to share a little of it.
+
+it's called the signal.
+
+it started with a question that i think most of us have wondered about at some point:
+
+are we alone in the universe?
+
+it's an extraordinary question, maybe one of the biggest humanity will ever ask. i've always found it fascinating that, despite everything we've discovered, there's still so much about the universe we don't understand. the more i thought about it, the more i wanted to do something beyond just wondering.
+
+so i started building something of my own.
+
+the signal is an independent radio astronomy and seti research lab, built to analyse real observations from radio telescopes, investigate unusual signals, develop new detection methods and explore whether there might be something out there we haven't found yet.
+
+what started as an ambitious idea has slowly turned into something much bigger than i first imagined.
+
+we've been working with real observations from the green bank telescope, building signal-processing systems, developing detection algorithms, testing interference models and investigating an unusual three-feature radio signal associated with observations of voyager 1.
+
+have we discovered extraterrestrial life? no.
+
+have we identified the source of that signal? not yet.
+
+and i think being honest about that matters just as much as the ambition behind the project.
+
+some of our most valuable findings so far have come from discovering how easily terrestrial interference can imitate something that looks extraordinary at first. instead of jumping to exciting conclusions, we've had to question our assumptions, challenge our own methods and follow the evidence, even when it doesn't lead where we hoped.
+
+that's what makes research so interesting to me.
+
+but i have something bigger in mind for the signal.
+
+i don't want it to become another project that gets built, launched and forgotten. i want it to grow into a living research lab: one that keeps analysing astronomical observations, develops original methods, investigates unusual phenomena and explores questions we still don't have answers to.
+
+i want to attempt difficult research, explore possibilities that haven't been fully investigated and build something that can actually add to our understanding of the universe. maybe we'll uncover something existing approaches have missed. maybe we'll develop methods that help other researchers investigate signals better. and maybe, one day, we'll find something genuinely extraordinary.
+
+of course, there are no guarantees. research doesn't promise discoveries, and i won't pretend otherwise.
+
+i know this is an incredibly ambitious thing to take on, especially as an independent project. i also know i have an enormous amount left to learn. but that's part of what makes it so meaningful to me. i'm constantly pushing myself, learning things i never imagined i'd work with and trying to build something far beyond what i first thought was possible.
+
+for me, the signal isn't just about building software, developing algorithms or creating an impressive research platform.
+
+it's about curiosity, exploration and the belief that there are still extraordinary things waiting to be understood.
+
+i don't know where this will lead, and that's probably the most exciting part.
+
+but i do know i want to keep asking questions, keep learning and keep pushing further, however hard the answers turn out to be.
+
+somewhere out there, there are things we don't understand yet. i want to spend my time trying to understand them.
+
+and if, through all of this, we learn even one thing about the universe that we genuinely didn't know before, every bit of effort will have been worth it.
+
+this is only the beginning. the signal is the first of five things i want to build. i'll post about the other four as each one begins.
+
 ## 2026-11-21 21:14 | meaning of life and others thoughts.
 the meaning of life is to understand the context of the past and to create context for the future. everything you touch feels instantaneous and fleeting, but it never will be. it will be held in space. every memory is never forgotten by time. if you had fallen in a forest and then died the universe would hear you and that moment is stored somewhere no one can see or comprehend. everything compounds and will be compounded to the future. any moment of joy you create for yourself ancestors had created to make it easier for you to create it now. someone had brought a bowl of rice to your great grandma and she smiled and with that smile she had the confidence to face the obstacles she had back then and the reason you're smiling now. let yourself be happy and let yourself be sad let yourself be angry shoot for your goals and push yourself to challenges.
 
