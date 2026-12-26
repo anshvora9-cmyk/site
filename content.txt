@@ -66,7 +66,7 @@ the internet's most wholesome micro-tools. not everything needs ai.
 getting businesses named when people ask ai.
 
 # labs
-so from december 2026 i'm starting one research lab a month. each one asks a big question, and each one keeps going after its month ends.
+from december 2026 i'm starting one research lab a month. each one asks a big question, and each one keeps going after its month ends.
 
 ## how a month works
 week 1: learn the field. the maths, the terms, real papers, small calculations by hand. no handing it all to codex.
