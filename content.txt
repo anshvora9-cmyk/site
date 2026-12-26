@@ -74,10 +74,8 @@ week 2: build the instrument. the research software, and how its insides actuall
 week 3: run my own experiment. write down what i expect before i run it, then check where i was wrong.
 week 4: write it up. validate the results, document them, decide what keeps going.
 
-## who does what
-me: the researcher. i learn the science, do the maths, look at raw data, make predictions and question results.
-chatgpt: my mentor. teaches me, finds papers, pokes holes in my thinking.
-codex: the lab. builds the software, the simulations and the analysis.
+## how i work with ai
+i do the science myself: learning the field, working through the maths, reading the raw data, making predictions and questioning the results. i use chatgpt to learn, find papers and test my thinking, and codex to build the software, simulations and analysis.
 
 ## what i leave each month with
 one concept i can explain properly. one maths or technical problem i worked through myself. one real dataset i dug into. one experiment i helped design. one working piece of research software. one report in my own words.
