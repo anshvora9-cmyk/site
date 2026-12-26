@@ -59,11 +59,51 @@ somewhere out there, there are things we don't understand yet. i want to spend m
 
 and if, through all of this, we learn even one thing about the universe that we genuinely didn't know before, every bit of effort will have been worth it.
 
-this is only the beginning. the signal is the first of five things i want to build. i'll post about the other four as each one begins.
+this is only the beginning. the signal is the first of thirteen labs i'm starting over the next year. the full list is on the labs page.
 ## yap | https://yapping.work
 the internet's most wholesome micro-tools. not everything needs ai.
 ## ease | https://ease-ai.co.uk
 getting businesses named when people ask ai.
+
+# labs
+i don't want to be someone who just operates codex. i want to learn the science, run the experiments, build the instruments and work through hard questions alongside ai.
+
+so from december 2026 i'm starting one research lab a month. each one asks a big question, and each one keeps going after its month ends.
+
+## how a month works
+week 1: learn the field. the maths, the terms, real papers, small calculations by hand. no handing it all to codex.
+week 2: build the instrument. the research software, and how its insides actually work.
+week 3: run my own experiment. write down what i expect before i run it, then check where i was wrong.
+week 4: write it up. validate the results, document them, decide what keeps going.
+
+## who does what
+me: the researcher. i learn the science, do the maths, look at raw data, make predictions and question results.
+chatgpt: my mentor. teaches me, finds papers, pokes holes in my thinking.
+codex: the lab. builds the software, the simulations and the analysis.
+
+## what i leave each month with
+one concept i can explain properly. one maths or technical problem i worked through myself. one real dataset i dug into. one experiment i helped design. one working piece of research software. one report in my own words.
+
+## the labs
+dec 2026 | the signal | are we alone? | reproduce a real radio signal detection and understand every stage.
+jan 2027 | biosphere | could we detect life on another planet? | check whether a real exoplanet atmosphere shows chemistry that could fit life.
+feb 2027 | autonom | can a machine explore on its own? | run an autonomous mission with a simulated robot i helped design.
+mar 2027 | chronos | can we travel through time? | derive and simulate relativistic time dilation, and dig into the theory of time-travel geometries.
+apr 2027 | quantum vault | can quantum computers break today's security? | build quantum simulations and look into post-quantum cryptography.
+may 2027 | babel | can we understand what dogs are saying? | train and test a dog communication model on real recordings.
+jun 2027 | origin | can i build a universe from rules? | change the starting conditions and see what kinds of universes come out.
+jul 2027 | laws | can a machine discover the laws of nature? | find and validate a mathematical relationship from raw observations.
+aug 2027 | chimera | can machines evolve themselves? | evolve a robot that solves a hard task without me designing its body.
+sep 2027 | alchemy | can software do chemistry on its own? | find a promising material candidate and test whether its predicted properties hold up.
+oct 2027 | palimpsest | can we rebuild a lost civilisation from the evidence? | reconstruct a historical mystery, with facts kept apart from guesses.
+nov 2027 | daedalus | could we design a ship that reaches another star? | design a spacecraft and simulate it surviving extreme failures.
+dec 2027 | cosmos | is there engineering out there beyond radio? | test unusual astronomical observations against natural explanations.
+
+## after that
+eon: evolve digital life. oracle: reverse-engineer unknown file formats. zodiac: test astrology with blinded experiments. and eventually genesis, one shared research system connecting every lab.
+
+## the honest bit
+no guarantees. research doesn't promise discoveries, and thirteen labs in a year is a lot. i'm choosing depth over pretending to finish. in a year i don't want to say i got ai to build thirteen projects. i want to say i understand how a radio telescope finds a signal, how to read an exoplanet spectrum, how robots navigate, how relativity works, how quantum computing breaks codes and how to study an animal's voice.
 
 # about
 i'm ansh. from jamnagar, gujarat. now london.

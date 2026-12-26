@@ -140,6 +140,12 @@ dialog.dlg{max-width:min(94vw,760px)}
 .wk .wn{font-size:20px}.wk .wn a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.wk .wl{color:var(--mute);margin:4px 0 0}
 .wk details{margin-top:8px}.wk summary{cursor:pointer;color:var(--mute);font-size:15px}.wk details p{margin:12px 0 0}
 #workBox{margin-bottom:40px}
+#labsOut h2{margin:46px 0 14px}#labsOut p{margin:0 0 12px}
+.lab{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.lab:last-of-type{border-bottom:1px solid var(--line)}
+.lab .lm{font-size:14px;color:var(--mute);padding-top:4px}.lab .ln{font-size:21px}.lab .ln small{font-size:13px;color:var(--mute);margin-left:8px}
+.lab .lq{margin:2px 0 0}.lab .lg{margin:4px 0 0;color:var(--mute);font-size:15px}
+@media (max-width:600px){.lab{grid-template-columns:62px minmax(0,1fr)}}
 .foot{max-width:640px;margin:0 auto;padding:30px 16px 40px;font-size:12px;color:var(--mute);display:flex;gap:18px;flex-wrap:wrap}
 .foot .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5BD16A;margin-right:6px;vertical-align:1px;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -160,7 +166,7 @@ dialog p{font-size:14px;margin:12px 0 0}
 <body>
 <header class="top">
   <a href="#home" class="brand">ansh</a>
-  <nav aria-label="sections"><a href="#about" data-v="about">about</a><a href="#friends" data-v="friends">friends</a><a href="#elsewhere" data-v="elsewhere">elsewhere</a><a href="#writing" data-v="writing">writing</a><a href="#shelf" data-v="shelf">shelf</a></nav>
+  <nav aria-label="sections"><a href="#about" data-v="about">about</a><a href="#friends" data-v="friends">friends</a><a href="#elsewhere" data-v="elsewhere">elsewhere</a><a href="#writing" data-v="writing">writing</a><a href="#shelf" data-v="shelf">shelf</a><a href="#labs" data-v="labs">labs</a></nav>
 </header>
 
 <div class="view" id="v-home"><div class="hero" id="hero" role="img" aria-label="me as a small boy in a red t-shirt, held by my mum"><button type="button" class="say" id="say"></button></div>
@@ -215,6 +221,8 @@ dialog p{font-size:14px;margin:12px 0 0}
 
 <dialog id="bk" class="dlg"><div class="detail"><div class="dcov" id="bkC"></div><div><p class="dkind" id="bkK"></p><p class="dtitle" id="bkT"></p><p class="dby" id="bkA"></p><p class="dabout" id="bkAb"></p><p class="dnote" id="bkN"></p><p><a id="bkGo" href="#" target="_blank" rel="noopener" hidden>read it ↗</a></p><button type="button" class="link" id="bkClose">close</button></div></div></dialog>
 
+<div class="view" id="v-labs"><div class="page"><h1>labs</h1><div id="labsOut"></div></div></div>
+
 <footer class="foot" id="foot" hidden><span id="vTotal"></span><span id="vLive"></span></footer>
 
 <dialog id="lb"><img id="lbImg" alt=""><p id="lbCap"></p><p><button type="button" class="link" id="lbClose">close</button></p></dialog>
@@ -236,7 +244,7 @@ dialog p{font-size:14px;margin:12px 0 0}
   function parse(txt){
     var S={},cur=null;
     txt.replace(/\r/g,"").split("\n").forEach(function(l){
-      var m=l.match(/^#\s+(right now|now|home|about|songs|fafo|requests|friends|elsewhere|writing|notes|musings|likes|shelf|brainbang|working on|working)\b[:\s—–-]*(.*)$/i);
+      var m=l.match(/^#\s+(right now|now|home|about|songs|fafo|requests|friends|elsewhere|writing|notes|musings|likes|shelf|brainbang|working on|working|labs)\b[:\s—–-]*(.*)$/i);
       if(m){cur=m[1].toLowerCase();if(cur==="right now")cur="now";if(cur==="musings")cur="notes";if(cur==="working on")cur="working";S[cur]=S[cur]||[];
         if(cur==="songs"){S._songsTitle=l.replace(/^#\s+/,"").trim();return}
         if(m[2].trim())S[cur].push(m[2]);return}
@@ -306,6 +314,7 @@ dialog p{font-size:14px;margin:12px 0 0}
     notes(S.notes||[]);
     brainbang(S.brainbang||[]);
     working(S.working||[]);
+    labs(S.labs||[]);
   }
 
   function gallery(id,rows,emptyId){
@@ -351,6 +360,20 @@ dialog p{font-size:14px;margin:12px 0 0}
     var m=x.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);
     if(m){var y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1],+(m[4]||12),+(m[5]||0))}
     var d=new Date(x.replace(" ","T"));return isNaN(d)?null:d}
+  function labs(raw){
+    var box=$("labsOut");box.textContent="";var nav=document.querySelector('nav a[data-v="labs"]');if(nav)nav.hidden=!raw.join("").trim();
+    var mon=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],now=new Date(),cur=mon[now.getMonth()]+" "+now.getFullYear();
+    raw.join("\n").split(/\n(?=## )/).forEach(function(sec){var lines=sec.split("\n"),h=null;
+      if(/^## /.test(lines[0])){h=document.createElement("h2");h.textContent=lines.shift().replace(/^##\s*/,"");box.appendChild(h)}
+      var para=[];function flush(){var t=para.join(" ").trim();if(t){var p=document.createElement("p");p.textContent=t;box.appendChild(p)}para=[]}
+      lines.forEach(function(l){var c=l.split("|").map(function(x){return x.trim()});
+        if(c.length===4){flush();var r=document.createElement("div");r.className="lab";var m=document.createElement("div");m.className="lm";m.textContent=c[0];
+          var b=document.createElement("div"),n=document.createElement("div");n.className="ln";n.textContent=c[1];if(c[0]===cur){var sm=document.createElement("small");sm.textContent="now";n.appendChild(sm)}
+          var q=document.createElement("p");q.className="lq";q.textContent=c[2];var g=document.createElement("p");g.className="lg";g.textContent=c[3];
+          b.appendChild(n);b.appendChild(q);b.appendChild(g);r.appendChild(m);r.appendChild(b);box.appendChild(r)}
+        else if(!l.trim())flush();else if(/^(week \d|me:|chatgpt:|codex:)/.test(l.trim())){flush();para=[l];flush()}else para.push(l)});
+      flush()});
+  }
   function working(raw){
     var items=[],cur=null;
     raw.forEach(function(l){var m=l.match(/^##\s*(.+)$/);if(m){var h=m[1].split("|").map(function(x){return x.trim()});cur={n:h[0],url:h[1]||"",body:[]};items.push(cur);return}if(cur)cur.body.push(l)});
