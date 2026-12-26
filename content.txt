@@ -66,8 +66,6 @@ the internet's most wholesome micro-tools. not everything needs ai.
 getting businesses named when people ask ai.
 
 # labs
-i don't want to be someone who just operates codex. i want to learn the science, run the experiments, build the instruments and work through hard questions alongside ai.
-
 so from december 2026 i'm starting one research lab a month. each one asks a big question, and each one keeps going after its month ends.
 
 ## how a month works
