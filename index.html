@@ -146,6 +146,10 @@ dialog.dlg{max-width:min(94vw,760px)}
 .lab .lm{font-size:14px;color:var(--mute);padding-top:4px}.lab .ln{font-size:21px}.lab .ln small{font-size:13px;color:var(--mute);margin-left:8px}
 .lab .lq{margin:2px 0 0}.lab .lg{margin:4px 0 0;color:var(--mute);font-size:15px}
 @media (max-width:600px){.lab{grid-template-columns:62px minmax(0,1fr)}}
+.labnow{display:block;text-decoration:none;margin:18px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.labnow:hover{opacity:1}.labnow .lk{font-size:13px;color:var(--mute);letter-spacing:.06em}.labnow .lt{display:block;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:6px 0 4px}
+.labnow .lq{display:block;font-size:20px}.labnow .lg{display:block;color:var(--mute);margin-top:6px}
+.labnext{color:var(--mute);margin:14px 0 0;font-size:15px}.laball{display:inline-block;margin-top:14px;font-size:17px}
 .foot{max-width:640px;margin:0 auto;padding:30px 16px 40px;font-size:12px;color:var(--mute);display:flex;gap:18px;flex-wrap:wrap}
 .foot .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5BD16A;margin-right:6px;vertical-align:1px;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -166,10 +170,17 @@ dialog p{font-size:14px;margin:12px 0 0}
 <body>
 <header class="top">
   <a href="#home" class="brand">ansh</a>
-  <nav aria-label="sections"><a href="#about" data-v="about">about</a><a href="#friends" data-v="friends">friends</a><a href="#elsewhere" data-v="elsewhere">elsewhere</a><a href="#writing" data-v="writing">writing</a><a href="#shelf" data-v="shelf">shelf</a><a href="#labs" data-v="labs">labs</a></nav>
+  <nav aria-label="sections"><a href="#about" data-v="about">about</a><a href="#labs" data-v="labs">labs</a><a href="#friends" data-v="friends">friends</a><a href="#elsewhere" data-v="elsewhere">elsewhere</a><a href="#writing" data-v="writing">writing</a><a href="#shelf" data-v="shelf">shelf</a></nav>
 </header>
 
 <div class="view" id="v-home"><div class="hero" id="hero" role="img" aria-label="me as a small boy in a red t-shirt, held by my mum"><button type="button" class="say" id="say"></button></div>
+  <section class="likes" id="labsHome" hidden>
+    <h2>labs</h2>
+    <p class="mute" id="labsHomeLine"></p>
+    <a class="labnow" id="labsNow" href="#labs"></a>
+    <p class="labnext" id="labsNext"></p>
+    <a class="laball" href="#labs">see all 13 labs →</a>
+  </section>
   <section class="likes" id="musingsBox" hidden><div class="musewrap"><div><h2>musings</h2><div id="notes"></div></div><img class="boy" id="boy" src="images/typing-boy.svg" alt="ascii drawing of a boy typing at a computer" draggable="false"></div></section>
   <section class="likes bang" id="bangBox" hidden>
     <div class="banghead"><h2 class="bangt">brainbang</h2>
@@ -360,7 +371,16 @@ dialog p{font-size:14px;margin:12px 0 0}
     var m=x.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);
     if(m){var y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1],+(m[4]||12),+(m[5]||0))}
     var d=new Date(x.replace(" ","T"));return isNaN(d)?null:d}
+  function labsHome(rows){
+    $("labsHome").hidden=!rows.length;if(!rows.length)return;
+    var mon=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],now=new Date(),cur=mon[now.getMonth()]+" "+now.getFullYear();
+    var i=rows.findIndex(function(r){return r[0]===cur});if(i<0)i=0;var r=rows[i],nx=rows[i+1];
+    $("labsHomeLine").textContent="one research lab a month, each asking a big question. lab "+(i+1)+" of "+rows.length+".";
+    var a=$("labsNow");a.textContent="";[["lk",r[0]+" · now"],["lt",r[1]],["lq",r[2]],["lg",r[3]]].forEach(function(x){var e=document.createElement("span");e.className=x[0];e.textContent=x[1];a.appendChild(e)});
+    $("labsNext").textContent=nx?"next: "+nx[1]+", "+nx[0]+". "+nx[2]:"";
+  }
   function labs(raw){
+    labsHome(raw.map(function(l){return l.split("|").map(function(x){return x.trim()})}).filter(function(c){return c.length===4}));
     var box=$("labsOut");box.textContent="";var nav=document.querySelector('nav a[data-v="labs"]');if(nav)nav.hidden=!raw.join("").trim();
     var mon=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],now=new Date(),cur=mon[now.getMonth()]+" "+now.getFullYear();
     raw.join("\n").split(/\n(?=## )/).forEach(function(sec){var lines=sec.split("\n"),h=null;
