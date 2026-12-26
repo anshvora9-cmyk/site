@@ -156,6 +156,14 @@ dialog.dlg{max-width:min(94vw,760px)}
 .sk.drawn path,.sk.drawn circle,.sk.drawn ellipse{stroke-dashoffset:0}
 .lab:hover .sk svg,.labnow:hover .sk svg{filter:url(#inkBoil)}
 @media (prefers-reduced-motion:reduce){.sk path,.sk circle,.sk ellipse{transition:none;stroke-dashoffset:0}.lab:hover .sk svg,.labnow:hover .sk svg{filter:url(#ink)}}
+.talk{max-width:900px;margin:110px auto 0;padding:0 16px}
+.talksk{width:min(320px,80%);margin:0 0 18px}
+.talkt{font-size:clamp(44px,8vw,84px);line-height:1;font-weight:500;letter-spacing:-.02em;margin:0 0 18px}
+.talkp{max-width:560px;font-size:19px;margin:0 0 22px}
+.talkmail{margin:0;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.talkmail a{font-size:clamp(22px,4vw,34px);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}.talkmail a:hover{border-color:#fff;opacity:1}
+.talkcopy{font-size:14px;color:var(--mute)}.talkor{color:var(--mute);margin:14px 0 0}.talkor a{color:var(--ink)}
+.talk:hover .sk svg{filter:url(#inkBoil)}
 .foot{max-width:640px;margin:0 auto;padding:30px 16px 40px;font-size:12px;color:var(--mute);display:flex;gap:18px;flex-wrap:wrap}
 .foot .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5BD16A;margin-right:6px;vertical-align:1px;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -241,6 +249,18 @@ dialog p{font-size:14px;margin:12px 0 0}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
 <filter id="inkBoil"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="1"><animate attributeName="seed" values="1;5;9;13" dur="0.5s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+
+<section class="talk" id="talk">
+  <span class="sk talksk" id="talkSk"><svg viewBox="0 0 220 90" aria-hidden="true" focusable="false">
+    <ellipse cx="34" cy="38" rx="12" ry="4"/><path d="M22 38 L24 68 M46 38 L44 68"/><path d="M24 68 Q34 72 44 68"/>
+    <ellipse cx="186" cy="38" rx="12" ry="4"/><path d="M174 38 L176 68 M198 38 L196 68"/><path d="M176 68 Q186 72 196 68"/>
+    <path d="M46 52 Q110 84 174 52"/><path d="M12 30 Q8 36 12 42 M6 26 Q0 36 6 46"/><path d="M208 30 Q212 36 208 42 M214 26 Q220 36 214 46"/>
+  </svg></span>
+  <h2 class="talkt">talk to me</h2>
+  <p class="talkp">about the labs, something you're building, or something you can't stop thinking about.</p>
+  <p class="talkmail"><a href="mailto:anshvora9@gmail.com">anshvora9@gmail.com</a><button type="button" class="link talkcopy" id="talkCopy">copy</button></p>
+  <p class="talkor">or <a href="https://www.instagram.com/anshhhhh.___/" target="_blank" rel="noopener">instagram</a> · <a href="https://www.linkedin.com/in/ansh-vora7" target="_blank" rel="noopener">linkedin</a></p>
+</section>
 
 <footer class="foot" id="foot" hidden><span id="vTotal"></span><span id="vLive"></span></footer>
 
@@ -400,6 +420,9 @@ dialog p{font-size:14px;margin:12px 0 0}
     skObs&&skObs.observe(w);return w}
   var skObs=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add("drawn");
       setTimeout(function(){el.querySelectorAll("[data-dash]").forEach(function(x){x.style.strokeDasharray=x.getAttribute("data-dash").split(" ").map(function(n){return (n/100).toFixed(3)}).join(" ")})},1800);skObs.unobserve(el)}})},{threshold:.3}):null;
+  (function(){var t=$("talkSk");if(t){t.querySelectorAll("path,ellipse").forEach(function(e){e.setAttribute("pathLength","1")});if(skObs)skObs.observe(t);else t.classList.add("drawn")}
+    var c=$("talkCopy");if(c)c.onclick=function(){var done=function(){c.textContent="copied";setTimeout(function(){c.textContent="copy"},1600)};
+      if(navigator.clipboard)navigator.clipboard.writeText("anshvora9@gmail.com").then(done,function(){});else done()}})();
   function labsHome(rows){
     $("labsHome").hidden=!rows.length;if(!rows.length)return;
     var mon=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],now=new Date(),cur=mon[now.getMonth()]+" "+now.getFullYear();
