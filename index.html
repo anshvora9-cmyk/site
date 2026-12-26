@@ -199,7 +199,6 @@ dialog p{font-size:14px;margin:12px 0 0}
 </div>
 
 <div class="view" id="v-about"><div class="page">
-  <div class="now"><span class="mute">right now ·</span> <span id="nowText"></span></div>
   <div id="workBox" hidden><h2 style="margin-top:0">working on</h2><div id="work"></div></div>
   <div id="aboutOut"></div>
   <div id="songsBox" hidden><h2>on repeat</h2><div id="songs"></div></div>
@@ -283,7 +282,6 @@ dialog p{font-size:14px;margin:12px 0 0}
     $("hero").style.backgroundImage="url('"+photo+"')";
     var si=0;$("say").textContent=says[0]||"";$("say").onclick=function(){if(!says.length)return;si=(si+1)%says.length;this.textContent=says[si]};
     /* now */
-    $("nowText").textContent=lines(S.now).join(" ");
     /* about */
     var out=$("aboutOut"),row=null;out.textContent="";
     lines(S.about).forEach(function(l){
@@ -608,7 +606,7 @@ dialog p{font-size:14px;margin:12px 0 0}
 
   route();
   fetch("content.txt",{cache:"no-cache"}).then(function(r){return r.text()}).then(function(t){render(parse(t));route()})
-    .catch(function(){$("nowText").textContent="couldn't load. refresh?"});
+    .catch(function(){});
 })();
 </script>
 </body>
